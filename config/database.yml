@@ -1,0 +1,26 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: password
+  host: localhost
+
+development:
+  primary:
+    <<: *default
+    database: multi_tenant_app_development
+
+  # tenant_template is used only during runtime, do not run db:create on this
+  tenant_template:
+    <<: *default
+    database: <%= ENV['TENANT_DB_NAME'] %>
+
+test:
+  primary:
+    <<: *default
+    database: multi_tenant_app_test
+
+  tenant_template:
+    <<: *default
+    database: <%= ENV['TENANT_DB_NAME'] %>
